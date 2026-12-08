@@ -1,21 +1,34 @@
 [project]
 id      = "sieve"
-name    = "Mach Sieve"
 version = "0.4.1"
+mach    = "^7"
 src     = "src"
-dep     = "dep"
-target  = "native"
-out     = "out/{target}/bin/{name}{ext}"
-obj     = "out/{target}/obj"
+work    = "out/{target.name}/{profile.name}"
 
-[target.linux]
-isa = "x86_64"
-os  = "linux"
-abi = "sysv64"
+[target.linux-x86_64]
+arch    = "x86_64"
+sys     = "linux"
+abi     = "sysv64"
 
-[bin.sieve]
-entry = "main.mach"
+[profile.debug]
+default       = true
+optimize      = false
+debug         = true
+simd          = "scalarize"
 
-[deps.mach-std]
-git = "https://github.com/briar-systems/mach-std"
-ref = "branch/main"
+[profile.release]
+optimize      = true
+debug         = false
+simd          = "scalarize"
+
+[artifact.sieve]
+kind    = "bin"
+entry   = "bin/sieve.mach"
+out     = "{project.work}/bin/sieve{artifact.suffix}"
+targets = ["*"]
+link    = []
+need    = []
+
+[dep.std]
+git     = "https://github.com/briar-systems/mach-std"
+ref     = "branch/dev"

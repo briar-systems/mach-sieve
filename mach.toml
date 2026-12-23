@@ -1,6 +1,6 @@
 [project]
 id      = "sieve"
-version = "0.4.2"
+version = "0.5.0"
 mach    = "^8"
 src     = "src"
 work    = "out/{target.name}/{profile.name}"
@@ -31,5 +31,5 @@ need    = []
 
 [dep.std]
 git     = "https://github.com/briar-systems/mach-std"
-version = "^10.9.0"
-pin     = "2f7223e7c4b5ad71385fc4a26095371c84450762"
+version = "^11.0.0"
+pin     = "e0f0c11ebc45d0d873631be79ccfefc2a09d21bf"
